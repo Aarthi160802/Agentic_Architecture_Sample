@@ -1,0 +1,27 @@
+{
+  "session_id": "fe088283-50ee-4336-995e-4476cdeb4d4e",
+  "query_label": "Query A",
+  "query": "What is the current local time right now in Tokyo, Japan and in New York, USA? Also search the web and give me 3 recent headlines about artificial intelligence or machine learning.",
+  "config": {
+    "max_iterations": 8,
+    "llm_provider": "gemini",
+    "llm_model": null,
+    "gateway_url": "http://localhost:8101",
+    "mcp_server_path": "C:\\Users\\DELL\\OneDrive\\Desktop\\EAG V3\\Assignment-6-Session_Codebase\\mcp_server.py",
+    "state_dir": "C:\\Users\\DELL\\OneDrive\\Desktop\\EAG V3\\Assignment-6-Session_Codebase\\Query_Codebase\\state",
+    "logs_dir": "C:\\Users\\DELL\\OneDrive\\Desktop\\EAG V3\\Assignment-6-Session_Codebase\\Query_Codebase\\logs",
+    "temperature": 0.1,
+    "perception_provider": "groq",
+    "decision_provider": "groq",
+    "max_tokens_perception": 1024,
+    "max_tokens_decision": 2048
+  },
+  "iterations": [],
+  "final_answer": null,
+  "status": "failed",
+  "started_at": "2026-05-22T19:17:18.603392+00:00",
+  "completed_at": "2026-05-22T19:17:36.364744+00:00",
+  "total_duration_ms": 16408,
+  "total_llm_calls": 0,
+  "total_tool_calls": 0
+}

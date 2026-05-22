@@ -1,0 +1,422 @@
+[2026-05-22 19:54:59.974] [INFO    ] [AGENT] Running Query C — Run 2 (Memory Read) — Durable-memory read: the agent reads the fact stored by Run 1. No tool calls should be needed — the answer is in memory.
+[2026-05-22 19:54:59.977] [INFO    ] [agent] 
+[1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 19:54:59.981] [INFO    ] [agent] [1m[96m  EAG V3 Session 6 Agent  |  Query C — Run 2 (Memory Read)  |  Session 4f05b9e7[0m
+[2026-05-22 19:54:59.984] [INFO    ] [agent] [1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 19:54:59.985] [INFO    ] [AGENT] Query: Based on what you already know and have stored in your memory, what are the requirements for the EAG V3 Session 6 assignment? List them in detail.
+[2026-05-22 19:54:59.986] [INFO    ] [AGENT] Config: provider=groq | max_iter=4 | gateway=http://localhost:8101
+[2026-05-22 19:55:00.019] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mGateway health check[0m
+[2026-05-22 19:55:01.007] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=15 socket_options=None
+[2026-05-22 19:55:01.283] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002899FC8D160>
+[2026-05-22 19:55:01.286] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'GET']>
+[2026-05-22 19:55:01.291] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:01.294] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'GET']>
+[2026-05-22 19:55:01.300] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:01.306] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'GET']>
+[2026-05-22 19:55:01.308] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 19:55:01 GMT'), (b'server', b'uvicorn'), (b'content-length', b'504'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:01.313] [INFO    ] [httpx] HTTP Request: GET http://localhost:8101/v1/capabilities "HTTP/1.1 200 OK"
+[2026-05-22 19:55:01.315] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'GET']>
+[2026-05-22 19:55:01.319] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:01.320] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:01.322] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:01.324] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:01.326] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:01.331] [INFO    ] [AGENT] ✓ Gateway reachable at http://localhost:8101
+[2026-05-22 19:55:01.354] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mMemory snapshot (4 entries)[0m
+[2026-05-22 19:55:01.359] [INFO    ] [AGENT]   [eag_v3_requirements]: The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memo
+[2026-05-22 19:55:01.362] [INFO    ] [AGENT]   [eag_v3_agent_layers]: The agent architecture is: Perception, Memory, Decision, Action
+[2026-05-22 19:55:01.363] [INFO    ] [AGENT]   [llm_gateway_v3_details]: LLM Gateway V3
+[2026-05-22 19:55:01.367] [INFO    ] [AGENT]   [pydantic_version]: v2
+[2026-05-22 19:55:02.305] [INFO    ] [MCP] Starting MCP server: C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\Query_Codebase\.venv\Scripts\python.exe C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\mcp_server.py
+[2026-05-22 19:55:04.255] [INFO    ] [MCP] MCP session initialised ✓
+[2026-05-22 19:55:04.273] [INFO    ] [MCP] MCP tools discovered: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file']
+[2026-05-22 19:55:04.274] [INFO    ] [AGENT] ✓ MCP server ready: 9 tools available
+[2026-05-22 19:55:04.275] [INFO    ] [agent] 
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m[94m  ITERATION 1 / 4[0m
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[2026-05-22 19:55:04.276] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mPERCEPTION[0m
+[2026-05-22 19:55:04.277] [INFO    ] [PERCEPTION] → Perception [iter=0] query='Based on what you already know and have stored in your memory, what are the requ…'
+[2026-05-22 19:55:05.019] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:05.302] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A0F9D0>
+[2026-05-22 19:55:05.308] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:05.309] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:05.310] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:05.311] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:05.312] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:06.642] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 19:55:04 GMT'), (b'server', b'uvicorn'), (b'content-length', b'1203'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:06.650] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 19:55:06.651] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:06.652] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:06.656] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:06.657] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:06.660] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:06.661] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:06.662] [INFO    ] [llm] [96m[PERCEPTION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1213 out=122 [2381ms][0m
+[2026-05-22 19:55:06.663] [INFO    ] [PERCEPTION] ← Perception done [2385ms] type=memory_retrieve confidence=1.00 tools=[] answerable_from_memory=True
+[2026-05-22 19:55:06.664] [DEBUG   ] [PERCEPTION]   intent: List the requirements for the EAG V3 Session 6 assignment based on prior knowledge.
+[2026-05-22 19:55:06.665] [DEBUG   ] [PERCEPTION]   subgoal 1: Retrieve the requirements for EAG V3 Session 6 from memory
+[2026-05-22 19:55:06.665] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mDECISION[0m
+[2026-05-22 19:55:06.666] [INFO    ] [DECISION] → Decision [iter=0] query_type=memory_retrieve from_memory=True
+[2026-05-22 19:55:07.441] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:07.709] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A5D810>
+[2026-05-22 19:55:07.711] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:07.715] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:07.715] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:07.716] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:07.717] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:07.719] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 19:55:07 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:07.724] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 19:55:07.730] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:07.731] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:07.732] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:07.733] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:07.734] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:07.735] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:07.736] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 19:55:07.738] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 19:55:23.429] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:23.700] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A70FC0>
+[2026-05-22 19:55:23.704] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:23.708] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:23.709] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:23.711] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:23.719] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:23.726] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 19:55:23 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:23.728] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 19:55:23.733] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:23.737] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:23.739] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:23.741] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:23.743] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:23.748] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:23.750] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 2/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 19:55:23.754] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 2/3)…
+[2026-05-22 19:55:39.446] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:39.708] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A72D70>
+[2026-05-22 19:55:39.711] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:39.715] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:39.717] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:39.720] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:39.726] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:39.728] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 19:55:39 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:39.732] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 19:55:39.733] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:39.735] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:39.741] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:39.745] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:39.747] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:39.749] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:39.750] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 3/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 19:55:39.757] [WARNING ] [DECISION] Structured output failed ([DECISION] Gateway HTTP error 503: {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}); trying plain text fallback
+[2026-05-22 19:55:40.403] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:40.664] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A84710>
+[2026-05-22 19:55:40.667] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:40.672] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:40.673] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:40.675] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:40.678] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:40.685] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 19:55:40 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:40.687] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 19:55:40.689] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:40.691] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:40.695] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:40.703] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:40.705] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:40.707] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:40.709] [WARNING ] [llm] [DECISION-FALLBACK] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 19:55:40.713] [WARNING ] [llm] [DECISION-FALLBACK] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 19:55:56.375] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:56.651] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A887C0>
+[2026-05-22 19:55:56.657] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:56.659] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:56.661] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:56.665] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:56.668] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:57.881] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 19:55:56 GMT'), (b'server', b'uvicorn'), (b'content-length', b'669'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:57.891] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 19:55:57.893] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:57.895] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:57.897] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:57.899] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:57.900] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:57.904] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:57.910] [INFO    ] [llm] [97m[DECISION-FALLBACK][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1448 out=90 [18146ms][0m
+[2026-05-22 19:55:57.913] [INFO    ] [DECISION] ← Decision done [51245ms] action=memory_read key='eag_v3_requirements' is_complete=False confidence=1.00
+[2026-05-22 19:55:57.914] [DEBUG   ] [DECISION]   reasoning: The query type is memory_retrieve and the required information is available in memory.
+[2026-05-22 19:55:57.916] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mACTION[0m
+[2026-05-22 19:55:57.917] [INFO    ] [ACTION] → Action [iter=0] type=memory_op
+[2026-05-22 19:55:57.923] [INFO    ] [MEMORY] MEMORY READ 'eag_v3_requirements' → found (access_count=1)
+[2026-05-22 19:55:57.924] [INFO    ] [ACTION] ✓ Action done [6ms] tool=memory:read success=True
+[2026-05-22 19:55:57.926] [DEBUG   ] [ACTION]   observation: MEMORY READ: key='eag_v3_requirements' → found. Value: "The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memory, Decision, and Action modules."
+[2026-05-22 19:55:57.927] [INFO    ] [AGENT] Iteration 1 complete in 53650ms
+[2026-05-22 19:55:57.928] [INFO    ] [agent] 
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m[94m  ITERATION 2 / 4[0m
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[2026-05-22 19:55:57.958] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mPERCEPTION[0m
+[2026-05-22 19:55:57.960] [INFO    ] [AGENT] [PERCEPTION] ← Using cached perception [1/1 subgoals done]
+[2026-05-22 19:55:57.964] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mDECISION[0m
+[2026-05-22 19:55:57.965] [INFO    ] [DECISION] → Decision [iter=1] query_type=memory_retrieve from_memory=True
+[2026-05-22 19:55:58.881] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:55:59.143] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A12E00>
+[2026-05-22 19:55:59.145] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:59.149] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:55:59.150] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:59.152] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:55:59.153] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:55:59.155] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 19:55:58 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 19:55:59.159] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 19:55:59.165] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:55:59.166] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:55:59.167] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:55:59.168] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:55:59.169] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:55:59.171] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:55:59.172] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 19:55:59.173] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 19:56:14.835] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 19:56:15.095] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x00000289A1A88E50>
+[2026-05-22 19:56:15.099] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 19:56:15.103] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 19:56:15.105] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 19:56:15.110] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 19:56:15.112] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 19:56:16.345] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 19:56:14 GMT'), (b'server', b'uvicorn'), (b'content-length', b'1087'), (b'content-type', b'application/json')])
+[2026-05-22 19:56:16.350] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 19:56:16.354] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 19:56:16.356] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 19:56:16.358] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 19:56:16.359] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 19:56:16.361] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 19:56:16.363] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 19:56:16.365] [INFO    ] [llm] [95m[DECISION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1534 out=95 [18379ms][0m
+[2026-05-22 19:56:16.371] [INFO    ] [DECISION] ← Decision done [18401ms] action=final_answer (len=133) is_complete=True confidence=1.00
+[2026-05-22 19:56:16.373] [DEBUG   ] [DECISION]   reasoning: The required information is already available in memory. No further action is needed.
+[2026-05-22 19:56:16.374] [INFO    ] [agent] 
+[1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+[2026-05-22 19:56:16.375] [INFO    ] [agent] [1m[92m  ✓ FINAL ANSWER[0m
+[2026-05-22 19:56:16.376] [INFO    ] [agent] [1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+[2026-05-22 19:56:16.377] [INFO    ] [agent]   [97mThe EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memory, Decision, and Action modules.[0m
+[2026-05-22 19:56:16.379] [INFO    ] [agent] [1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+
+[2026-05-22 19:56:16.580] [DEBUG   ] [MCP] MCP session closed
+[2026-05-22 19:56:16.583] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mSESSION SUMMARY[0m
+[2026-05-22 19:56:16.587] [INFO    ] [AGENT] Status:        complete
+[2026-05-22 19:56:16.587] [INFO    ] [AGENT] Iterations:    2 / 4
+[2026-05-22 19:56:16.588] [INFO    ] [AGENT] LLM calls:     3
+[2026-05-22 19:56:16.589] [INFO    ] [AGENT] Tool calls:    0
+[2026-05-22 19:56:16.590] [INFO    ] [AGENT] Total time:    75212ms (75.2s)
+[2026-05-22 19:56:16.592] [INFO    ] [AGENT] Session saved → C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\Query_Codebase\state\sessions\Query_C__Run_2_(Memory_Read)_4f05b9e7.json
+[2026-05-22 20:18:59.021] [INFO    ] [AGENT] Running Query C — Run 2 (Memory Read) — Durable-memory read: the agent reads the fact stored by Run 1. No tool calls should be needed — the answer is in memory.
+[2026-05-22 20:18:59.025] [INFO    ] [agent] 
+[1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 20:18:59.027] [INFO    ] [agent] [1m[96m  EAG V3 Session 6 Agent  |  Query C — Run 2 (Memory Read)  |  Session 6014c1c2[0m
+[2026-05-22 20:18:59.028] [INFO    ] [agent] [1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 20:18:59.029] [INFO    ] [AGENT] Query: Based on what you already know and have stored in your memory, what are the requirements for the EAG V3 Session 6 assignment? List them in detail.
+[2026-05-22 20:18:59.030] [INFO    ] [AGENT] Config: provider=groq | max_iter=4 | gateway=http://localhost:8101
+[2026-05-22 20:18:59.066] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mGateway health check[0m
+[2026-05-22 20:19:00.496] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=15 socket_options=None
+[2026-05-22 20:19:00.777] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA20BCD160>
+[2026-05-22 20:19:00.778] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'GET']>
+[2026-05-22 20:19:00.780] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:00.795] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'GET']>
+[2026-05-22 20:19:00.797] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:00.800] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'GET']>
+[2026-05-22 20:19:00.821] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:19:00 GMT'), (b'server', b'uvicorn'), (b'content-length', b'504'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:00.847] [INFO    ] [httpx] HTTP Request: GET http://localhost:8101/v1/capabilities "HTTP/1.1 200 OK"
+[2026-05-22 20:19:00.849] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'GET']>
+[2026-05-22 20:19:00.850] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:00.872] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:00.898] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:00.901] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:00.923] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:00.928] [INFO    ] [AGENT] ✓ Gateway reachable at http://localhost:8101
+[2026-05-22 20:19:00.954] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mMemory snapshot (5 entries)[0m
+[2026-05-22 20:19:00.955] [INFO    ] [AGENT]   [eag_v3_requirements]: The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memo
+[2026-05-22 20:19:00.966] [INFO    ] [AGENT]   [eag_v3_agent_layers]: The agent architecture is: Perception, Memory, Decision, Action
+[2026-05-22 20:19:00.969] [INFO    ] [AGENT]   [llm_gateway_v3_details]: LLM Gateway V3
+[2026-05-22 20:19:00.978] [INFO    ] [AGENT]   [pydantic_version]: v2
+[2026-05-22 20:19:00.984] [INFO    ] [AGENT]   [eag_v3_session_6_requirements]: The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memo
+[2026-05-22 20:19:02.351] [INFO    ] [MCP] Starting MCP server: C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\Query_Codebase\.venv\Scripts\python.exe C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\mcp_server.py
+[2026-05-22 20:19:04.808] [INFO    ] [MCP] MCP session initialised ✓
+[2026-05-22 20:19:04.832] [INFO    ] [MCP] MCP tools discovered: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file']
+[2026-05-22 20:19:04.833] [INFO    ] [AGENT] ✓ MCP server ready: 9 tools available
+[2026-05-22 20:19:04.834] [INFO    ] [agent] 
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m[94m  ITERATION 1 / 4[0m
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[2026-05-22 20:19:04.848] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mPERCEPTION[0m
+[2026-05-22 20:19:04.864] [INFO    ] [PERCEPTION] → Perception [iter=0] query='Based on what you already know and have stored in your memory, what are the requ…'
+[2026-05-22 20:19:05.836] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:19:06.105] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA2294F9D0>
+[2026-05-22 20:19:06.118] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:06.135] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:06.143] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:06.159] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:06.162] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:08.264] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:19:05 GMT'), (b'server', b'uvicorn'), (b'content-length', b'1163'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:08.294] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 20:19:08.299] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:08.311] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:08.329] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:08.347] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:08.370] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:08.380] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:08.386] [INFO    ] [llm] [96m[PERCEPTION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1252 out=115 [3513ms][0m
+[2026-05-22 20:19:08.388] [INFO    ] [PERCEPTION] ← Perception done [3538ms] type=memory_retrieve confidence=1.00 tools=[] answerable_from_memory=True
+[2026-05-22 20:19:08.417] [DEBUG   ] [PERCEPTION]   intent: List the requirements for the EAG V3 Session 6 assignment
+[2026-05-22 20:19:08.420] [DEBUG   ] [PERCEPTION]   subgoal 1: Retrieve from memory
+[2026-05-22 20:19:08.446] [DEBUG   ] [PERCEPTION]   subgoal 2: Synthesise final answer
+[2026-05-22 20:19:08.449] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mDECISION[0m
+[2026-05-22 20:19:08.467] [INFO    ] [DECISION] → Decision [iter=0] query_type=memory_retrieve from_memory=True
+[2026-05-22 20:19:09.535] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:19:09.800] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA2299D810>
+[2026-05-22 20:19:09.803] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:09.807] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:09.808] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:09.810] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:09.812] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:09.826] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:19:09 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:09.832] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:19:09.833] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:09.852] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:09.857] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:09.870] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:09.871] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:09.897] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:09.900] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:19:09.901] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 20:19:25.916] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:19:26.183] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA229B0FC0>
+[2026-05-22 20:19:26.186] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:26.192] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:26.195] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:26.200] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:26.203] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:26.220] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:19:25 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:26.224] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:19:26.258] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:26.261] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:26.265] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:26.267] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:26.280] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:26.284] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:26.324] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 2/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:19:26.327] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 2/3)…
+[2026-05-22 20:19:42.281] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:19:42.544] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA229B2D70>
+[2026-05-22 20:19:42.548] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:42.551] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:42.565] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:42.569] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:42.585] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:42.602] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:19:42 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:42.625] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:19:42.632] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:42.633] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:42.634] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:42.636] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:42.639] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:42.657] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:42.675] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 3/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:19:42.677] [WARNING ] [DECISION] Structured output failed ([DECISION] Gateway HTTP error 503: {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}); trying plain text fallback
+[2026-05-22 20:19:43.605] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:19:43.874] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA229C4710>
+[2026-05-22 20:19:43.878] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:43.886] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:19:43.908] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:43.925] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:19:43.952] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:19:43.962] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:19:43 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:19:43.964] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:19:43.989] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:19:43.993] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:19:43.996] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:19:43.997] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:19:43.998] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:19:44.000] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:19:44.001] [WARNING ] [llm] [DECISION-FALLBACK] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:19:44.002] [WARNING ] [llm] [DECISION-FALLBACK] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 20:20:00.152] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:20:00.414] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA229C87C0>
+[2026-05-22 20:20:00.417] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:00.422] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:00.425] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:00.433] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:00.435] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:02.134] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:19:59 GMT'), (b'server', b'uvicorn'), (b'content-length', b'684'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:02.145] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 20:20:02.146] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:02.150] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:02.160] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:02.163] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:02.165] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:02.189] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:02.195] [INFO    ] [llm] [97m[DECISION-FALLBACK][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1483 out=97 [19511ms][0m
+[2026-05-22 20:20:02.196] [INFO    ] [DECISION] ← Decision done [53745ms] action=memory_read key='eag_v3_requirements' is_complete=False confidence=1.00
+[2026-05-22 20:20:02.207] [DEBUG   ] [DECISION]   reasoning: The user wants to retrieve information from memory, and we have a matching key 'eag_v3_requirements'.
+[2026-05-22 20:20:02.212] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mACTION[0m
+[2026-05-22 20:20:02.213] [INFO    ] [ACTION] → Action [iter=0] type=memory_op
+[2026-05-22 20:20:02.237] [INFO    ] [MEMORY] MEMORY READ 'eag_v3_requirements' → found (access_count=2)
+[2026-05-22 20:20:02.242] [INFO    ] [ACTION] ✓ Action done [24ms] tool=memory:read success=True
+[2026-05-22 20:20:02.263] [DEBUG   ] [ACTION]   observation: MEMORY READ: key='eag_v3_requirements' → found. Value: "The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memory, Decision, and Action modules."
+[2026-05-22 20:20:02.265] [INFO    ] [AGENT] Iteration 1 complete in 57428ms
+[2026-05-22 20:20:02.294] [INFO    ] [agent] 
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m[94m  ITERATION 2 / 4[0m
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[2026-05-22 20:20:02.329] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mPERCEPTION[0m
+[2026-05-22 20:20:02.332] [INFO    ] [AGENT] [PERCEPTION] ← Using cached perception [1/2 subgoals done]
+[2026-05-22 20:20:02.339] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mDECISION[0m
+[2026-05-22 20:20:02.344] [INFO    ] [DECISION] → Decision [iter=1] query_type=memory_retrieve from_memory=True
+[2026-05-22 20:20:03.344] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:20:03.611] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA22952E00>
+[2026-05-22 20:20:03.613] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:03.616] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:03.617] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:03.650] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:03.674] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:03.684] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:20:02 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:03.685] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:20:03.696] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:03.698] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:03.699] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:03.711] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:03.714] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:03.732] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:03.760] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:20:03.785] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 20:20:20.184] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:20:20.461] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000002AA229AC250>
+[2026-05-22 20:20:20.465] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:20.470] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:20.479] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:20.483] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:20.497] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:22.230] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:20:20 GMT'), (b'server', b'uvicorn'), (b'content-length', b'1049'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:22.233] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 20:20:22.238] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:22.240] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:22.242] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:22.244] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:22.246] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:22.248] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:22.250] [INFO    ] [llm] [95m[DECISION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1575 out=93 [19867ms][0m
+[2026-05-22 20:20:22.251] [INFO    ] [DECISION] ← Decision done [19910ms] action=final_answer (len=133) is_complete=True confidence=1.00
+[2026-05-22 20:20:22.259] [DEBUG   ] [DECISION]   reasoning: All subgoals are complete. The required information is in memory.
+[2026-05-22 20:20:22.265] [INFO    ] [agent] 
+[1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+[2026-05-22 20:20:22.267] [INFO    ] [agent] [1m[92m  ✓ FINAL ANSWER[0m
+[2026-05-22 20:20:22.289] [INFO    ] [agent] [1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+[2026-05-22 20:20:22.294] [INFO    ] [agent]   [97mThe EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memory, Decision, and Action modules.[0m
+[2026-05-22 20:20:22.295] [INFO    ] [agent] [1m[92m★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★[0m
+
+[2026-05-22 20:20:22.550] [DEBUG   ] [MCP] MCP session closed
+[2026-05-22 20:20:22.556] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mSESSION SUMMARY[0m
+[2026-05-22 20:20:22.559] [INFO    ] [AGENT] Status:        complete
+[2026-05-22 20:20:22.560] [INFO    ] [AGENT] Iterations:    2 / 4
+[2026-05-22 20:20:22.563] [INFO    ] [AGENT] LLM calls:     3
+[2026-05-22 20:20:22.563] [INFO    ] [AGENT] Tool calls:    0
+[2026-05-22 20:20:22.564] [INFO    ] [AGENT] Total time:    81566ms (81.6s)
+[2026-05-22 20:20:22.578] [INFO    ] [AGENT] Session saved → C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\Query_Codebase\state\sessions\Query_C__Run_2_(Memory_Read)_6014c1c2.json

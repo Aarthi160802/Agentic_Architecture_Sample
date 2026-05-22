@@ -1,0 +1,123 @@
+[2026-05-22 20:20:37.697] [INFO    ] [AGENT] Running Query D — Sequential pipeline: fetch_url → list_dir → create_file. Tests URL fetching, directory inspection, and file creation with synthesised multi-source content.
+[2026-05-22 20:20:37.697] [INFO    ] [agent] 
+[1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 20:20:37.698] [INFO    ] [agent] [1m[96m  EAG V3 Session 6 Agent  |  Query D  |  Session 166a77c0[0m
+[2026-05-22 20:20:37.701] [INFO    ] [agent] [1m[96m════════════════════════════════════════════════════════════════════════[0m
+[2026-05-22 20:20:37.703] [INFO    ] [AGENT] Query: Please do the following three things: 1. Fetch the content from the URL https://httpbin.org/json    and extract the key information from the response. 2. List all the files currently in the sandbox directory. 3. Create a file named 'exploration_report.txt' in the sandbox    that combines both findings: what was at the URL and what files    exist in the sandbox — include a brief summary section.
+[2026-05-22 20:20:37.705] [INFO    ] [AGENT] Config: provider=groq | max_iter=8 | gateway=http://localhost:8101
+[2026-05-22 20:20:37.759] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mGateway health check[0m
+[2026-05-22 20:20:39.159] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=15 socket_options=None
+[2026-05-22 20:20:39.433] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001AE752DD160>
+[2026-05-22 20:20:39.445] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'GET']>
+[2026-05-22 20:20:39.447] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:39.449] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'GET']>
+[2026-05-22 20:20:39.460] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:39.489] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'GET']>
+[2026-05-22 20:20:39.493] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:20:38 GMT'), (b'server', b'uvicorn'), (b'content-length', b'504'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:39.495] [INFO    ] [httpx] HTTP Request: GET http://localhost:8101/v1/capabilities "HTTP/1.1 200 OK"
+[2026-05-22 20:20:39.497] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'GET']>
+[2026-05-22 20:20:39.499] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:39.503] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:39.512] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:39.516] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:39.559] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:39.561] [INFO    ] [AGENT] ✓ Gateway reachable at http://localhost:8101
+[2026-05-22 20:20:39.603] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mMemory snapshot (5 entries)[0m
+[2026-05-22 20:20:39.609] [INFO    ] [AGENT]   [eag_v3_requirements]: The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memo
+[2026-05-22 20:20:39.612] [INFO    ] [AGENT]   [eag_v3_agent_layers]: The agent architecture is: Perception, Memory, Decision, Action
+[2026-05-22 20:20:39.613] [INFO    ] [AGENT]   [llm_gateway_v3_details]: LLM Gateway V3
+[2026-05-22 20:20:39.628] [INFO    ] [AGENT]   [pydantic_version]: v2
+[2026-05-22 20:20:39.631] [INFO    ] [AGENT]   [eag_v3_session_6_requirements]: The EAG V3 Session 6 assignment requires building a four-layer cognitive agent with Perception, Memo
+[2026-05-22 20:20:41.031] [INFO    ] [MCP] Starting MCP server: C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\Query_Codebase\.venv\Scripts\python.exe C:\Users\DELL\OneDrive\Desktop\EAG V3\Assignment-6-Session_Codebase\mcp_server.py
+[2026-05-22 20:20:44.395] [INFO    ] [MCP] MCP session initialised ✓
+[2026-05-22 20:20:44.414] [INFO    ] [MCP] MCP tools discovered: ['web_search', 'fetch_url', 'get_time', 'currency_convert', 'read_file', 'list_dir', 'create_file', 'update_file', 'edit_file']
+[2026-05-22 20:20:44.415] [INFO    ] [AGENT] ✓ MCP server ready: 9 tools available
+[2026-05-22 20:20:44.417] [INFO    ] [agent] 
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[1m[94m  ITERATION 1 / 8[0m
+[1m[94m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+[2026-05-22 20:20:44.431] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mPERCEPTION[0m
+[2026-05-22 20:20:44.434] [INFO    ] [PERCEPTION] → Perception [iter=0] query='Please do the following three things: 1. Fetch the content from the URL https://…'
+[2026-05-22 20:20:46.074] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:20:46.341] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001AE7706F890>
+[2026-05-22 20:20:46.343] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:46.349] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:46.350] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:46.367] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:46.374] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:48.613] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:20:45 GMT'), (b'server', b'uvicorn'), (b'content-length', b'2221'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:48.621] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 20:20:48.622] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:48.624] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:48.625] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:48.630] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:48.631] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:48.632] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:48.634] [INFO    ] [llm] [96m[PERCEPTION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1306 out=235 [4195ms][0m
+[2026-05-22 20:20:48.644] [INFO    ] [PERCEPTION] ← Perception done [4203ms] type=multi_step confidence=0.95 tools=['fetch_url', 'list_dir', 'create_file'] answerable_from_memory=False
+[2026-05-22 20:20:48.680] [DEBUG   ] [PERCEPTION]   intent: Fetch the content from the URL https://httpbin.org/json, list all files in the sandbox, and create a file named 'exploration_report.txt' combining both findings.
+[2026-05-22 20:20:48.682] [DEBUG   ] [PERCEPTION]   subgoal 1: Call fetch_url(url='https://httpbin.org/json') to fetch the content from the URL
+[2026-05-22 20:20:48.694] [DEBUG   ] [PERCEPTION]   subgoal 2: Call list_dir(path='sandbox') to list all files in the sandbox
+[2026-05-22 20:20:48.695] [DEBUG   ] [PERCEPTION]   subgoal 3: Call create_file(path='exploration_report.txt', content='') to create a new file in the sandbox
+[2026-05-22 20:20:48.715] [DEBUG   ] [PERCEPTION]   subgoal 4: Extract key information from the URL response
+[2026-05-22 20:20:48.738] [DEBUG   ] [PERCEPTION]   subgoal 5: Combine the URL response and sandbox file list into a single report
+[2026-05-22 20:20:48.741] [DEBUG   ] [PERCEPTION]   subgoal 6: Write the report to the 'exploration_report.txt' file
+[2026-05-22 20:20:48.746] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mDECISION[0m
+[2026-05-22 20:20:48.748] [INFO    ] [DECISION] → Decision [iter=0] query_type=multi_step from_memory=False
+[2026-05-22 20:20:49.832] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:20:50.094] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001AE770BD6D0>
+[2026-05-22 20:20:50.096] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:50.097] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:20:50.110] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:50.115] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:20:50.154] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:20:50.182] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:20:49 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:20:50.211] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:20:50.221] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:20:50.225] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:20:50.250] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:20:50.264] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:20:50.275] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:20:50.281] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:20:50.299] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 1/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:20:50.312] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 1/3)…
+[2026-05-22 20:21:06.479] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:21:06.747] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001AE770D0FC0>
+[2026-05-22 20:21:06.752] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:21:06.755] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:21:06.759] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:21:06.762] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:21:06.765] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:21:06.787] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 503, b'Service Unavailable', [(b'date', b'Fri, 22 May 2026 20:21:06 GMT'), (b'server', b'uvicorn'), (b'content-length', b'113'), (b'content-type', b'application/json')])
+[2026-05-22 20:21:06.806] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 503 Service Unavailable"
+[2026-05-22 20:21:06.826] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:21:06.830] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:21:06.858] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:21:06.860] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:21:06.863] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:21:06.888] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:21:06.893] [WARNING ] [llm] [DECISION] Gateway returned HTTP 503 (attempt 2/3): {"detail":"all providers unavailable. attempts: [{'provider': 'groq', 'reason': 'TPM limit'}]. last_error: None"}
+[2026-05-22 20:21:06.896] [WARNING ] [llm] [DECISION] Rate limit hit — sleeping 15s before retry (attempt 2/3)…
+[2026-05-22 20:21:22.751] [DEBUG   ] [httpcore.connection] connect_tcp.started host='localhost' port=8101 local_address=None timeout=120.0 socket_options=None
+[2026-05-22 20:21:23.007] [DEBUG   ] [httpcore.connection] connect_tcp.complete return_value=<httpcore._backends.anyio.AnyIOStream object at 0x000001AE770D2D70>
+[2026-05-22 20:21:23.010] [DEBUG   ] [httpcore.http11] send_request_headers.started request=<Request [b'POST']>
+[2026-05-22 20:21:23.014] [DEBUG   ] [httpcore.http11] send_request_headers.complete
+[2026-05-22 20:21:23.015] [DEBUG   ] [httpcore.http11] send_request_body.started request=<Request [b'POST']>
+[2026-05-22 20:21:23.022] [DEBUG   ] [httpcore.http11] send_request_body.complete
+[2026-05-22 20:21:23.025] [DEBUG   ] [httpcore.http11] receive_response_headers.started request=<Request [b'POST']>
+[2026-05-22 20:21:25.177] [DEBUG   ] [httpcore.http11] receive_response_headers.complete return_value=(b'HTTP/1.1', 200, b'OK', [(b'date', b'Fri, 22 May 2026 20:21:22 GMT'), (b'server', b'uvicorn'), (b'content-length', b'1252'), (b'content-type', b'application/json')])
+[2026-05-22 20:21:25.181] [INFO    ] [httpx] HTTP Request: POST http://localhost:8101/v1/chat "HTTP/1.1 200 OK"
+[2026-05-22 20:21:25.195] [DEBUG   ] [httpcore.http11] receive_response_body.started request=<Request [b'POST']>
+[2026-05-22 20:21:25.197] [DEBUG   ] [httpcore.http11] receive_response_body.complete
+[2026-05-22 20:21:25.213] [DEBUG   ] [httpcore.http11] response_closed.started
+[2026-05-22 20:21:25.217] [DEBUG   ] [httpcore.http11] response_closed.complete
+[2026-05-22 20:21:25.238] [DEBUG   ] [httpcore.connection] close.started
+[2026-05-22 20:21:25.242] [DEBUG   ] [httpcore.connection] close.complete
+[2026-05-22 20:21:25.258] [INFO    ] [llm] [95m[DECISION][0m LLM call → [1mgroq/llama-3.1-8b-instant[0m  [2min=1606 out=126 [36467ms][0m
+[2026-05-22 20:21:25.261] [INFO    ] [DECISION] ← Decision done [36512ms] action=tool_call → fetch_url({"url": "https://httpbin.org/json"}) is_complete=False confidence=0.95
+[2026-05-22 20:21:25.264] [DEBUG   ] [DECISION]   reasoning: The first pending subgoal requires fetching the content from the URL https://httpbin.org/json. No prior call exists for this URL.
+[2026-05-22 20:21:25.288] [INFO    ] [agent] [2m────────────────────────────────────────────────────────────[0m  [1mACTION[0m
+[2026-05-22 20:21:25.290] [INFO    ] [ACTION] → Action [iter=0] type=tool_call
+[2026-05-22 20:21:25.298] [INFO    ] [ACTION] MCP → fetch_url({"url": "https://httpbin.org/json"})
+[2026-05-22 20:21:25.303] [INFO    ] [MCP] MCP call → fetch_url({"url": "https://httpbin.org/json"})
+[2026-05-22 20:28:40.185] [DEBUG   ] [MCP] MCP session closed

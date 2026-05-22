@@ -1,0 +1,58 @@
+[project]
+name = "query-codebase-agent6"
+version = "0.1.0"
+description = "EAG V3 Session 6 — Four-layer cognitive agent with four target queries"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+    # HTTP client for LLM Gateway calls and MCP server communication
+    "httpx>=0.27",
+    # .env file loading
+    "python-dotenv>=1.0",
+    # Pydantic v2 — mandatory on every inter-layer boundary
+    "pydantic>=2.6",
+    # MCP Python library — provides ClientSession and stdio_client
+    "mcp[cli]>=1.0",
+    # Rich terminal output (used by logger_setup.py)
+    "rich>=13.0",
+    # Tavily search client (used by the MCP server's web_search tool)
+    "tavily-python>=0.5",
+    # DuckDuckGo search fallback (used by mcp_server.py — imported at top level).
+    # lxml (a transitive dep) is guarded below with no-build-package so uv will
+    # only install it from a pre-built wheel (safe on Python 3.13+, fails fast on 3.14).
+    "duckduckgo-search>=6.0",
+    # Web crawling for fetch_url tool (headless Chromium via Playwright)
+    # Note: requires  uv run playwright install chromium  after first sync
+    "crawl4ai>=0.4.0",
+    # JSON Schema validation (used by LLM Gateway V3)
+    "jsonschema>=4.21",
+    "ddgs>=9.14.4",
+    "tzdata>=2026.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.uv]
+# uv will create .venv automatically on first  uv sync  or  uv run
+# All uv run commands inherit this virtualenv automatically.
+#
+# OneDrive folders do not support hardlinks. Use copy mode so uv never
+# attempts to hardlink files from its cache into the OneDrive .venv.
+link-mode = "copy"
+#
+# lxml has no pre-built wheel for Python 3.14 on Windows and requires
+# MSVC to compile from source. Prevent uv from ever attempting a source
+# build so the error message is clear rather than a 100-line MSVC log.
+no-build-package = ["lxml"]
+
+[project.scripts]
+# Convenience entry points accessible after  uv sync
+agent6 = "agent6:main"
+run-query = "run_query:main"
+pop-validate = "pop_validator:main"
